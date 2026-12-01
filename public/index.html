@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e6">
+  <meta name="description" content="The BITS Goa Cubing Society clubhouse. Find your next cube meet, share solves and algorithms, design puzzles, and practice together.">
+  <meta property="og:title" content="BGCS Clubhouse">
+  <meta property="og:description" content="The online clubhouse for BITS Goa Cubing Society.">
+  <title>BGCS Clubhouse — BITS Goa Cubing Society</title>
+  <link rel="icon" href="/assets/bgcs-mark.webp" type="image/webp">
+  <link rel="preload" href="/assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/features.css">
+  <link rel="stylesheet" href="/practice.css">
+  <link rel="stylesheet" href="/entry-cube.css">
+  <link rel="stylesheet" href="/design.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="BGCS Clubhouse home">
+        <span class="brand-mark"><img src="/assets/bgcs-mark.webp" alt="" width="42" height="42"></span>
+        <span class="brand-name"><strong>BGCS<span>.</span></strong><small>CLUBHOUSE</small></span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Clubhouse">
+        <a href="#events" data-nav="events">Events</a>
+        <a href="#rankings" data-nav="rankings">Rankings</a>
+        <a href="#records" data-nav="records">Records</a>
+        <a href="#algorithms" data-nav="algorithms">Algorithms</a>
+        <a href="#practice" data-nav="practice">Practice Lab</a>
+        <a href="#design" data-nav="design">Puzzle &amp; Design</a>
+      </nav>
+      <button class="profile-button" type="button" id="profile-open"><span class="member-icon" aria-hidden="true"></span><span>My profile</span></button>
+      <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1"></main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a href="#home" class="footer-name"><img src="/assets/bgcs-mark.webp" alt="" width="42" height="42"><span><strong>BGCS Clubhouse</strong><small>BITS Goa Cubing Society</small></span></a>
+      <nav aria-label="Footer"><a href="#events">Events</a><a href="#rankings">Rankings</a><a href="#practice">Practice Lab</a><a href="#design">Puzzle &amp; Design</a></nav>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" data-visible="false"></div>
+  <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
+    <div class="profile-dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Close profile">×</button>
+      <h2 id="profile-title">My profile</h2>
+      <div id="profile-body"></div>
+    </div>
+  </dialog>
+  <template id="home-template">
+    <div class="home-page">
+      <div class="hero-stage">
+      <div class="hero-background" data-entry-cube aria-hidden="true"></div>
+      <section class="shell hero" aria-labelledby="hero-title">
+        <div class="hero-intro">
+          <p class="eyebrow hero-eyebrow"><span class="color-tile"></span>BITS Goa Cubing Society</p>
+          <h1 id="hero-title"><span>Every turn</span> <em>counts.</em></h1>
+          <p class="hero-description">Your first solve, your fastest solve, and everyone you meet in between.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#practice"><span class="timer-icon" aria-hidden="true"></span> Open Practice Lab</a>
+            <a class="button button-outline" href="#events">Explore events</a>
+          </div>
+        </div>
+        <section class="quick-timer" data-state="idle" aria-labelledby="quick-timer-title">
+          <div class="quick-top">
+            <h2 id="quick-timer-title"><span class="timer-icon" aria-hidden="true"></span> Quick timer</h2>
+            <span class="quick-puzzle">3×3</span>
+          </div>
+          <div class="quick-scramble">
+            <div><p class="eyebrow">Scramble</p><button type="button" data-home-shuffle>New scramble</button></div>
+            <p class="quick-moves" data-home-scramble></p>
+          </div>
+          <button class="quick-pad" type="button" data-home-pad aria-label="Quick solve timer" aria-describedby="quick-timer-hint">
+            <span class="quick-pad-top">
+              <span class="quick-state"><i aria-hidden="true"></i><span data-home-state>Ready</span></span>
+              <span class="quick-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="quick-clock" data-home-clock aria-hidden="true">0.00</span>
+            <span id="quick-timer-hint" class="quick-hint" data-home-hint>Press and hold here or hold Space to start</span>
+          </button>
+          <div class="quick-footer"><span data-home-save>Checking solve storage…</span><a href="#practice">Solve history</a></div>
+          <span class="visually-hidden" role="status" data-home-announce></span>
+        </section>
+      </section>
+      </div>
+      <div class="shell home-content">
+      <section class="club-now" aria-labelledby="calendar-title">
+        <div class="calendar-section">
+          <div class="section-head">
+            <div><p class="eyebrow">Club calendar</p><h2 id="calendar-title">Coming up</h2></div>
+            <a class="text-link" href="#events">All events</a>
+          </div>
+          <div class="event-list" id="home-events" aria-busy="true"><p class="home-event-status">Loading the calendar…</p></div>
+        </div>
+        <article class="practice-card">
+          <div class="practice-card-decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="eyebrow">Daily challenge</p>
+          <h2>One scramble.<br>All of Goa.</h2>
+          <p>Everyone gets the same 3×3 scramble each day. See how fast you can solve it.</p>
+          <a class="button button-dark" href="#practice/daily">Try today’s scramble</a>
+        </article>
+      </section>
+      <section class="home-library" aria-labelledby="library-title">
+        <h2 id="library-title">Around the clubhouse</h2>
+        <div class="home-doors">
+          <a href="#rankings"><span class="door-icon door-bars" aria-hidden="true"><i></i><i></i><i></i></span><strong>The Elo ladder</strong><span>Log head-to-heads and climb the rankings.</span></a>
+          <a href="#records"><span class="door-icon door-record" aria-hidden="true"><i></i></span><strong>Solve records</strong><span>Post a personal best or watch a solve.</span></a>
+          <a href="#algorithms"><span class="door-icon door-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>Algorithm library</strong><span>Find a case or share a sequence you use.</span></a>
+          <a href="#design"><span class="door-icon door-grid door-grid-design" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>Shapeshifter &amp; Cube Art</strong><span>Explore shape mods and design mosaics from real cubes.</span></a>
+        </div>
+      </section>
+      </div>
+    </div>
+  </template>
+  <noscript>Enable JavaScript to use the clubhouse.</noscript>
+</body>
+</html>

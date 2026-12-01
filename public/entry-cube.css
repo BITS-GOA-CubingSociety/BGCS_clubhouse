@@ -1,0 +1,14 @@
+.hero-background {
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 73% 19%, #26372b 0%, transparent 53%),
+    radial-gradient(ellipse at 96% 83%, #1e3023 0%, transparent 46%),
+    #111a15;
+}
+
+.entry-field-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
