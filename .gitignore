@@ -1,0 +1,10 @@
+.DS_Store
+.data/
+dist/
+outputs/
+node_modules/
+.vercel/
+.env*
+!.env.example
+!.env.vercel.example
+.vercel

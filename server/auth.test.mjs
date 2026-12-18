@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import worker from "../dist/server/index.js";
+import { createVercelHandler } from "./vercel-handler.mjs";
 import { openDatabase } from "./database.mjs";
 
 const base = "https://cubing.example";
@@ -24,11 +24,17 @@ function makeRequest(path, options = {}) {
   return new Request(base + path, options);
 }
 
-test("configured Worker enforces campus Google OAuth, session revocation and campus event visibility", async (t) => {
+test("Vercel gateway enforces campus Google OAuth, session revocation and campus event visibility", async (t) => {
   const db = openDatabase(":memory:");
   t.after(() => db.close());
-  const env = { ...config, DB: db };
-  const request = (path, options) => worker.fetch(makeRequest(path, options), env);
+  const env = { ...config };
+  const handler = createVercelHandler(env, () => db);
+  const request = (path, options) => {
+    const url = new URL(path, base);
+    url.searchParams.set("__bgcs_route", url.pathname);
+    url.pathname = "/api/clubhouse";
+    return handler(makeRequest(url.pathname + url.search, options));
+  };
 
   const keys = await crypto.subtle.generateKey({
     ...signatureAlgorithm, modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]),
@@ -109,7 +115,7 @@ test("configured Worker enforces campus Google OAuth, session revocation and cam
   assert.equal(memberEvents.canManageEvents, true);
   assert.ok(memberEvents.events.some((event) => event.audience === "campus"));
   const updatedEnv = { ...env, BGCS_ORGANIZER_EMAILS: `different-${student}` };
-  const updatedEvents = await worker.fetch(makeRequest("/api/events", { headers: { Cookie: session } }), updatedEnv);
+  const updatedEvents = await createVercelHandler(updatedEnv, () => db)(makeRequest("/api/events", { headers: { Cookie: session } }));
   assert.equal((await updatedEvents.json()).canManageEvents, false);
 
   const activity = await request("/api/activity/recall-attempts/real-session", {
@@ -145,6 +151,6 @@ test("configured Worker enforces campus Google OAuth, session revocation and cam
 
   const redirect = await callback(await begin("/safe/..//elsewhere.example"));
   assert.equal(redirect.headers.get("Location"), "/");
-  const productionUnavailable = await worker.fetch(makeRequest("/api/profile"), { DB: db });
+  const productionUnavailable = await createVercelHandler({}, () => db)(makeRequest("/api/profile"));
   assert.equal((await productionUnavailable.json()).auth.configured, false);
 });

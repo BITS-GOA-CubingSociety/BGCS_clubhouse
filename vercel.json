@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/clubhouse?__bgcs_route=/api/:path*" },
+    { "source": "/auth/:path*", "destination": "/api/clubhouse?__bgcs_route=/auth/:path*" }
+  ]
+}

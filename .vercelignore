@@ -1,0 +1,7 @@
+.git/
+.data/
+dist/
+outputs/
+node_modules/
+.vercel/
+.env*
